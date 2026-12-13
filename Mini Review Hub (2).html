@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mini Review Hub</title>
+<meta name="claude:search" content="A polished little review board: post a review of anything with a title, star rating and comment, see the average and a rating breakdown, then search, filter, sort and delete. Saved in the browser. Browse by category (food, movies, books, apps, places), region or topic, with a few sample reviews to explore. Similar to a simple Goodreads or Yelp mini clone.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#f2efe8; --surface:#fffdf9; --ink:#1b2a29; --muted:#697673; --line:#e0dacd; --accent:#1c6b66; --accent-ink:#fff; --star:#e3a21a; --danger:#b3392f; --shadow:0 1px 2px rgba(27,42,41,.06),0 8px 24px rgba(27,42,41,.07);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#101817;--surface:#1a2524;--ink:#ecebe4;--muted:#92a09d;--line:#2b3a38;--accent:#5cc2bb;--accent-ink:#0c1a19;--star:#f0b93a;--danger:#ef7a6f;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#101817;--surface:#1a2524;--ink:#ecebe4;--muted:#92a09d;--line:#2b3a38;--accent:#5cc2bb;--accent-ink:#0c1a19;--star:#f0b93a;--danger:#ef7a6f;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Trebuchet MS","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:700px;margin:0 auto;padding:32px 16px 64px}
+header{margin-bottom:22px}
+h1{font:700 2.3rem/1.05 Georgia,"Times New Roman",serif;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-bottom:18px}
+.big{text-align:center;min-width:92px}
+.big b{display:block;font:700 3rem/1 Georgia,serif}
+.big .rate{font-size:1rem}
+.big small{color:var(--muted);display:block;margin-top:4px}
+.dist{display:grid;gap:5px}
+.dist button{display:grid;grid-template-columns:14px 1fr 24px;gap:8px;align-items:center;background:none;border:0;padding:2px 4px;border-radius:6px;font:inherit;font-size:.82rem;color:var(--muted);cursor:pointer;text-align:left}
+.dist button:hover,.dist button.sel{background:var(--bg);color:var(--ink)}
+.track{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--star);border-radius:99px;transition:width .35s ease}
+form{display:grid;gap:14px;margin-bottom:26px}
+form h2,.listhead{font:700 1.2rem Georgia,serif;margin:0}
+label{font-weight:600;font-size:.88rem;display:block;margin-bottom:5px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+textarea{min-height:92px;resize:vertical}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stars{display:flex;gap:2px}
+.stars button{background:none;border:0;font-size:2rem;line-height:1;cursor:pointer;color:var(--line);padding:2px;transition:transform .12s,color .12s}
+.stars button.on{color:var(--star)}
+.stars button:active{transform:scale(1.25)}
+.hint{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-top:4px}
+.err{color:var(--danger);font-size:.88rem;min-height:1.2em;margin:0}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:9px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;transition:filter .15s,transform .1s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(1px)}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+.bar input{grid-column:1/-1}
+.listhead{margin-top:6px}
+.list{display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.card{display:grid;grid-template-columns:44px 1fr;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 1.15rem Georgia,serif}
+.card h3{margin:0;font:700 1.1rem Georgia,serif;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rate{color:var(--star);letter-spacing:1px;white-space:nowrap}
+.card p{margin:6px 0 8px;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:.82rem}
+.del{background:none;border:0;color:var(--muted);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;padding:4px 8px;border-radius:6px}
+.del:hover,.del.ask{color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.empty{text-align:center;color:var(--muted);padding:32px 14px;border:1.5px dashed var(--line);border-radius:14px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:8px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+footer b{color:var(--ink);font-family:Georgia,serif;font-size:.95rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.86rem;padding:6px 13px;border-radius:99px;cursor:pointer;transition:background .15s}
+.chips button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tabs{display:inline-flex;background:var(--line);border-radius:10px;padding:3px;margin:2px 0 10px}
+.tabs button{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:7px 18px;border-radius:8px;cursor:pointer}
+.tabs button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:.9rem}
+.tbar button{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;cursor:pointer}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:0 8px;font-size:.75rem;margin-right:4px}
+.tl{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.tl:hover{color:var(--accent);text-decoration:underline}
+.topic{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:14px 16px;transition:border-color .15s}
+.topic:hover{border-color:var(--accent)}
+.bar.tv select{display:none}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.pop{animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:440px){.stats{grid-template-columns:1fr}.big{display:flex;gap:12px;align-items:center;justify-content:center}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mini Review Hub</h1>
+    <p class="sub">Rate and review anything: a movie, a café, a book, an app.</p>
+  </header>
+
+  <section class="panel stats" aria-label="Ratings summary">
+    <div class="big"><b id="avg">0.0</b><div class="rate" id="avgStars">☆☆☆☆☆</div><small id="count">No reviews yet</small></div>
+    <div class="dist" id="dist"></div>
+  </section>
+
+  <form id="form" class="panel" novalidate>
+    <h2>Write a review</h2>
+    <div><label for="title">What are you reviewing?</label><input id="title" maxlength="80" placeholder="e.g. Blue Door Café" autocomplete="off"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label for="cat">Topic type</label><select id="cat"></select></div><div><label for="reg">Region</label><select id="reg"></select></div></div>
+    <div><label>Your rating</label><div class="stars" id="stars" role="group" aria-label="Rating"></div></div>
+    <div><label for="text">Your review (optional)</label><textarea id="text" maxlength="500" placeholder="What stood out?"></textarea><div class="hint"><span>Be specific and kind.</span><span id="cc">0/500</span></div></div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Post review</button>
+  </form>
+
+  <h2 class="listhead">Browse</h2>
+  <div class="chips" id="chips" role="group" aria-label="Browse by category"></div>
+  <div class="chips" id="regions" role="group" aria-label="Browse by region"></div>
+  <div class="tabs" id="tabs"><button type="button" data-view="reviews">Reviews</button><button type="button" data-view="topics">Topics</button></div>
+  <div id="topicBar"></div>
+  <div class="bar" id="bar">
+    <input id="q" type="search" placeholder="Search reviews" aria-label="Search reviews">
+    <select id="filter" aria-label="Filter by rating">
+      <option value="0">All ratings</option><option value="5">5 stars</option><option value="4">4 stars</option>
+      <option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option>
+    </select>
+    <select id="sort" aria-label="Sort reviews">
+      <option value="new">Newest first</option><option value="high">Highest rated</option><option value="low">Lowest rated</option>
+    </select>
+  </div>
+  <ul class="list" id="list"></ul>
+</main>
+<footer>Made by <b>simplerbyD</b></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var KEY="mini-review-hub", reviews=[], rating=0, pending=null, toastT, cat="All", reg="All", view="reviews", topic=null;
+  var CATS=["Food","Movies","Books","Apps","Places","Other"];
+  var REGIONS=["Africa","Asia","Europe","North America","South America","Oceania","Global"];
+  var SR={"blue door caf\u00e9":"Europe","inception":"North America","dune":"North America","pocket budget":"Global","riverside trail":"Oceania"};
+  function samples(){var n=Date.now(),H=36e5,d=[
+    ["Blue Door Caf\u00e9","Food",5,"Great flat whites and a calm back room for working."],
+    ["Blue Door Caf\u00e9","Food",4,"Lovely pastries. Gets loud at lunch."],
+    ["Inception","Movies",4,"Clever and gripping, though the plot needs your full attention."],
+    ["Dune","Books",5,"Rich world-building. Worth the slow start."],
+    ["Pocket Budget","Apps",3,"Clean design, but syncing is unreliable."],
+    ["Riverside Trail","Places",5,"Flat, shaded and perfect for a morning walk."],
+    ["Pocket Budget","Apps",2,"Crashed twice while adding expenses."]];
+    return d.map(function(x,i){return {id:n-(i+1)*H*9,title:x[0],cat:x[1],reg:["Europe","Europe","North America","North America","Global","Oceania","Global"][i],rating:x[2],text:x[3],sample:1}})}
+  var $=function(id){return document.getElementById(id)};
+  try{reviews=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){reviews=[]}
+  if(!Array.isArray(reviews))reviews=[];
+  reviews.forEach(function(r){if(r.sample&&!r.reg)r.reg=SR[r.title.toLowerCase()]||"Global"});
+  var seeded=false;try{seeded=localStorage.getItem(KEY+"-seeded")}catch(e){}
+  if(!seeded){reviews=reviews.concat(samples());save();try{localStorage.setItem(KEY+"-seeded","1")}catch(e){}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(reviews))}catch(e){}}
+  function toast(m){var t=$("toast");t.textContent=m;t.className="toast show";clearTimeout(toastT);toastT=setTimeout(function(){t.className="toast"},2200)}
+
+  var starsEl=$("stars");
+  for(var i=1;i<=5;i++){(function(n){
+    var b=document.createElement("button");
+    b.type="button";b.textContent="\u2605";b.setAttribute("aria-label",n+" star"+(n>1?"s":""));
+    b.onclick=function(){rating=n;paint(n)};
+    b.onmouseenter=function(){paint(n)};
+    starsEl.appendChild(b);
+  })(i)}
+  starsEl.onmouseleave=function(){paint(rating)};
+  function paint(n){[].forEach.call(starsEl.children,function(b,i){b.className=i<n?"on":""})}
+
+  function stars(n){return "\u2605".repeat(n)+"\u2606".repeat(5-n)}
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+  function ago(t){
+    var s=(Date.now()-t)/1000;
+    if(s<60)return "Just now";
+    if(s<3600)return Math.floor(s/60)+" min ago";
+    if(s<86400)return Math.floor(s/3600)+" h ago";
+    if(s<604800)return Math.floor(s/86400)+" d ago";
+    return new Date(t).toLocaleDateString();
+  }
+  function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+
+  function renderStats(){
+    var n=reviews.length, sum=reviews.reduce(function(t,r){return t+r.rating},0), f=+$("filter").value;
+    $("avg").textContent=n?(sum/n).toFixed(1):"0.0";
+    $("avgStars").textContent=stars(n?Math.round(sum/n):0);
+    $("count").textContent=n?n+" review"+(n>1?"s":""):"No reviews yet";
+    var html="";
+    for(var k=5;k>=1;k--){
+      var c=reviews.filter(function(r){return r.rating===k}).length;
+      html+='<button type="button" data-star="'+k+'" class="'+(f===k?"sel":"")+'" aria-label="Show '+k+' star reviews"><span>'+k+'</span><span class="track"><span class="fill" style="display:block;width:'+(n?c/n*100:0)+'%"></span></span><span>'+c+'</span></button>';
+    }
+    $("dist").innerHTML=html;
+  }
+
+  function render(){
+    renderStats();renderBrowse();if(view==="topics"){renderTopics();return}
+    var q=$("q").value.trim().toLowerCase(), f=+$("filter").value, s=$("sort").value;
+    var out=reviews.filter(function(r){return (!f||r.rating===f)&&(!topic||r.title.toLowerCase()===topic)&&(cat==="All"||(r.cat||"Other")===cat)&&(reg==="All"||(r.reg||"Global")===reg)&&(!q||(r.title+" "+r.text).toLowerCase().indexOf(q)>-1)});
+    out.sort(function(a,b){return s==="high"?b.rating-a.rating||b.id-a.id:s==="low"?a.rating-b.rating||b.id-a.id:b.id-a.id});
+    var list=$("list");
+    if(!out.length){
+      list.innerHTML='<li class="empty">'+(reviews.length?"No reviews match. Try clearing the search or rating filter.":"No reviews yet. Post the first one above.")+"</li>";
+      return;
+    }
+    list.innerHTML=out.map(function(r){
+      var ask=pending===r.id;
+      return '<li class="panel card"><div class="av" style="background:hsl('+hue(r.title)+',45%,40%)">'+esc(r.title.charAt(0).toUpperCase())+'</div><div>'+
+        '<div class="row"><h3><button type="button" class="tl" data-topic="'+encodeURIComponent(r.title.toLowerCase())+'">'+esc(r.title)+'</button></h3><span class="rate" aria-label="'+r.rating+' out of 5">'+stars(r.rating)+'</span></div>'+
+        (r.text?'<p>'+esc(r.text)+'</p>':'')+
+        '<div class="row"><span class="meta"><span class="tag">'+esc(r.cat||"Other")+'</span><span class="tag">'+esc(r.reg||"Global")+'</span>'+ago(r.id)+(r.sample?' (sample)':'')+'</span><button class="del'+(ask?' ask':'')+'" data-id="'+r.id+'">'+(ask?'Tap again to delete':'Delete')+'</button></div></div></li>';
+    }).join("");
+  }
+
+  $("list").addEventListener("click",function(e){
+    var id=e.target.getAttribute&&e.target.getAttribute("data-id");
+    if(!id)return;
+    if(String(pending)!==id){pending=+id;render();return}
+    reviews=reviews.filter(function(r){return String(r.id)!==id});
+    pending=null;save();render();toast("Review deleted");
+  });
+  $("dist").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    var k=b.getAttribute("data-star");
+    $("filter").value=$("filter").value===k?"0":k;render();
+  });
+  $("text").addEventListener("input",function(){$("cc").textContent=this.value.length+"/500"});
+
+  $("form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var title=$("title").value.trim(), text=$("text").value.trim();
+    if(!title){$("err").textContent="Enter what you are reviewing.";$("title").focus();return}
+    if(!rating){$("err").textContent="Choose a star rating.";return}
+    $("err").textContent="";
+    reviews.push({id:Date.now(),title:title,cat:$("cat").value,reg:$("reg").value,rating:rating,text:text});
+    save();
+    $("title").value="";$("text").value="";$("cc").textContent="0/500";rating=0;paint(0);
+    $("filter").value="0";$("q").value="";$("sort").value="new";cat="All";reg="All";topic=null;view="reviews";
+    render();toast("Review posted");
+    var first=$("list").firstElementChild;if(first)first.classList.add("pop");
+  });
+
+  function renderBrowse(){
+    $("chips").innerHTML=["All"].concat(CATS).map(function(c){
+      var n=c==="All"?reviews.length:reviews.filter(function(r){return (r.cat||"Other")===c}).length;
+      return '<button type="button" data-cat="'+c+'" class="'+(cat===c?"on":"")+'">'+c+' '+n+'</button>';
+    }).join("");
+    $("regions").innerHTML=["All"].concat(REGIONS).map(function(g){
+      var n=g==="All"?reviews.length:reviews.filter(function(r){return (r.reg||"Global")===g}).length;
+      return '<button type="button" data-reg="'+g+'" class="'+(reg===g?"on":"")+'">'+(g==="All"?"All regions":g)+' '+n+'</button>';
+    }).join("");
+    [].forEach.call($("tabs").children,function(b){b.className=b.getAttribute("data-view")===view?"on":""});
+    $("bar").className="bar"+(view==="topics"?" tv":"");
+    var tb=$("topicBar");
+    if(topic){var m=reviews.filter(function(r){return r.title.toLowerCase()===topic})[0];
+      tb.innerHTML='<div class="tbar"><span>Showing reviews of <b>'+esc(m?m.title:topic)+'</b></span><button type="button" id="clearTopic">Clear</button></div>';
+    }else tb.innerHTML="";
+  }
+  function renderTopics(){
+    var q=$("q").value.trim().toLowerCase(), map={}, order=[];
+    reviews.forEach(function(r){
+      var c=r.cat||"Other", k=r.title.toLowerCase();
+      if(cat!=="All"&&c!==cat)return;
+      if(reg!=="All"&&(r.reg||"Global")!==reg)return;
+      if(q&&k.indexOf(q)<0)return;
+      if(!map[k]){map[k]={title:r.title,cat:c,n:0,sum:0};order.push(k)}
+      map[k].n++;map[k].sum+=r.rating;
+    });
+    var arr=order.map(function(k){return map[k]}).sort(function(a,b){return b.n-a.n||b.sum/b.n-a.sum/a.n});
+    $("list").innerHTML=arr.length?arr.map(function(t){
+      var avg=t.sum/t.n;
+      return '<li><button type="button" class="panel topic" data-topic="'+encodeURIComponent(t.title.toLowerCase())+'"><span class="row"><strong>'+esc(t.title)+'</strong><span class="rate">'+stars(Math.round(avg))+'</span></span><span class="meta" style="display:block;margin-top:4px"><span class="tag">'+esc(t.cat)+'</span>'+avg.toFixed(1)+' average from '+t.n+' review'+(t.n>1?'s':'')+'</span></button></li>';
+    }).join(""):'<li class="empty">No topics here yet. Post a review to start one.</li>';
+  }
+  $("cat").innerHTML=CATS.map(function(c){return '<option>'+c+'</option>'}).join("");
+  $("reg").innerHTML=REGIONS.map(function(g){return '<option>'+g+'</option>'}).join("");$("reg").value="Global";
+  $("regions").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;reg=b.getAttribute("data-reg");pending=null;render()});
+  $("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cat=b.getAttribute("data-cat");pending=null;render()});
+  $("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;view=b.getAttribute("data-view");topic=null;pending=null;render()});
+  $("topicBar").addEventListener("click",function(e){if(e.target.id==="clearTopic"){topic=null;render()}});
+  $("list").addEventListener("click",function(e){var b=e.target.closest("[data-topic]");if(!b)return;topic=decodeURIComponent(b.getAttribute("data-topic"));view="reviews";pending=null;render();window.scrollTo({top:$("chips").offsetTop-20,behavior:"smooth"})});
+  ["q","filter","sort"].forEach(function(id){$(id).addEventListener("input",function(){pending=null;render()})});
+  render();
+})();
+</script>
+</body>
+</html>
