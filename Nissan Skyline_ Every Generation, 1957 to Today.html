@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nissan Skyline: Every Generation, 1957 to Today</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E8EBF0;--card:#F6F7F9;--ink:#0F1B33;--muted:#44516B;--line:#BFC7D5;
+  --accent:#1D4ED8;--on-accent:#fff;--lamp:#D7263D;
+  --head:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0C1A3A;--card:#13244A;--ink:#E8EEFB;--muted:#A3B3D3;--line:#2A3F6E;--accent:#5B93FF;--on-accent:#071230;--lamp:#FF4A5E}
+}
+:root[data-theme="dark"]{--bg:#0C1A3A;--card:#13244A;--ink:#E8EEFB;--muted:#A3B3D3;--line:#2A3F6E;--accent:#5B93FF;--on-accent:#071230;--lamp:#FF4A5E}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:.95;margin:0}
+.hero{padding:3.5rem 0 2.5rem;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(4.5rem,19vw,10rem);letter-spacing:-.01em}
+.lede{max-width:34rem;font-size:1.25rem;color:var(--muted);margin:1.25rem 0 2.25rem}
+.lamps{display:block;width:100%;max-width:26rem;height:auto}
+.ring{fill:none;stroke:var(--ink);stroke-opacity:.45;stroke-width:3}
+.glow{fill:var(--lamp);filter:drop-shadow(0 0 8px var(--lamp))}
+.core{fill:#fff;fill-opacity:.8}
+.lamp{animation:on .5s ease-out both;animation-delay:var(--d)}
+@keyframes on{from{opacity:.12}to{opacity:1}}
+section{padding:3rem 0}
+h2{font-size:clamp(2.25rem,7vw,3.5rem);margin-bottom:.75rem}
+.intro{max-width:38rem;color:var(--muted);margin:0 0 1.5rem}
+.chips{display:flex;gap:.5rem;overflow-x:auto;padding:.25rem 0 .75rem;margin-bottom:1rem;scrollbar-width:thin}
+.chip{flex:none;font:500 .95rem var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.5rem .9rem;cursor:pointer;text-align:left;line-height:1.25}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--accent);padding:1.5rem;display:grid;gap:1.25rem;grid-template-columns:1fr}
+.panel h3{font-size:clamp(2.25rem,8vw,3.75rem)}
+.years{font-family:var(--head);font-size:1.5rem;font-weight:600;color:var(--accent);margin-top:.35rem}
+.panel p{margin:0;max-width:34rem}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.25rem}
+dt{color:var(--muted)}
+dd{margin:0;font-weight:500}
+@media (min-width:720px){.panel{grid-template-columns:1fr 1.3fr;padding:2rem}}
+.scroll{overflow-x:auto;border:1px solid var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:38rem;font-size:1rem}
+th,td{text-align:left;padding:.75rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--head);font-size:1.25rem;font-weight:600}
+tbody th{white-space:nowrap}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem;max-width:38rem}
+.facts strong{font-family:var(--head);font-size:1.5rem;font-weight:600;display:block;line-height:1.1}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
+@media (min-width:760px){.hero .wrap{display:grid;grid-template-columns:1fr auto;column-gap:3rem;align-items:end}.hero h1,.hero .lede{grid-column:1}.hero .lede{margin-bottom:0}.hero .lamps{grid-column:2;grid-row:1/3;width:21rem}}
+.chips{position:relative}
+.chip small{display:block;font-size:.78rem;opacity:.8}
+.art{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:.5rem}
+.art svg{display:block;width:100%;max-width:34rem;margin:0 auto;height:auto;animation:slide .35s ease-out}
+@keyframes slide{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.panel dl+p{margin-top:1rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;color:var(--muted)}
+.nav button{font:500 .95rem var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.5rem 1rem;cursor:pointer}
+.nav button:disabled{opacity:.4;cursor:default}
+.nav button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--line) 22%,transparent)}
+.facts li{border-left:4px solid var(--accent);padding-left:1rem}
+@media (prefers-reduced-motion:reduce){.lamp,.art svg{animation:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Skyline</h1>
+    <p class="lede">Nissan’s grand tourer has run for nearly seven decades, from a 1957 Prince family car to the twin-turbo 400R. Pick a generation below to see what defined it.</p>
+    <svg class="lamps" viewBox="0 0 400 120" role="img" aria-label="Four round tail lights, the Skyline GT-R signature">
+      <g class="lamp" style="--d:0s"><circle class="ring" cx="60" cy="60" r="46"/><circle class="glow" cx="60" cy="60" r="36"/><circle class="core" cx="60" cy="60" r="12"/></g>
+      <g class="lamp" style="--d:.25s"><circle class="ring" cx="150" cy="60" r="46"/><circle class="glow" cx="150" cy="60" r="36"/><circle class="core" cx="150" cy="60" r="12"/></g>
+      <g class="lamp" style="--d:.5s"><circle class="ring" cx="250" cy="60" r="46"/><circle class="glow" cx="250" cy="60" r="36"/><circle class="core" cx="250" cy="60" r="12"/></g>
+      <g class="lamp" style="--d:.75s"><circle class="ring" cx="340" cy="60" r="46"/><circle class="glow" cx="340" cy="60" r="36"/><circle class="core" cx="340" cy="60" r="12"/></g>
+    </svg>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="eras" aria-labelledby="eras-h">
+    <h2 id="eras-h">Generations</h2>
+    <p class="intro">Each chip is one era of the Skyline, in order of release. The GT-R versions get their own table further down.</p>
+    <div class="chips" id="chips" role="group" aria-label="Skyline generations"></div>
+    <article class="panel" id="panel" aria-live="polite"></article>
+    <div class="nav"><button type="button" id="prev">Previous</button><span id="count"></span><button type="button" id="next">Next</button></div>
+  </section>
+
+  <section id="gtr" aria-labelledby="gtr-h">
+    <h2 id="gtr-h">The GT-R line</h2>
+    <p class="intro">GT-R is the performance badge that made the Skyline famous. It appeared in 1969, paused for 16 years, then returned in 1989.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Years</th><th scope="col">Engine</th><th scope="col">Power</th><th scope="col">Drive</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hakosuka (C10)</th><td>1969–1972</td><td>2.0 L inline-six (S20)</td><td>160 PS</td><td>Rear-wheel</td></tr>
+          <tr><th scope="row">Kenmeri (C110)</th><td>1973</td><td>2.0 L inline-six (S20)</td><td>160 PS</td><td>Rear-wheel</td></tr>
+          <tr><th scope="row">R32</th><td>1989–1994</td><td>2.6 L twin-turbo six (RB26DETT)</td><td>280 PS claimed</td><td>All-wheel (ATTESA)</td></tr>
+          <tr><th scope="row">R33</th><td>1995–1998</td><td>2.6 L twin-turbo six (RB26DETT)</td><td>280 PS claimed</td><td>All-wheel (ATTESA)</td></tr>
+          <tr><th scope="row">R34</th><td>1999–2002</td><td>2.6 L twin-turbo six (RB26DETT)</td><td>280 PS claimed</td><td>All-wheel (ATTESA)</td></tr>
+          <tr><th scope="row">R35</th><td>2007–2025</td><td>3.8 L twin-turbo V6 (VR38DETT)</td><td>480 PS at launch</td><td>All-wheel</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="facts" aria-labelledby="facts-h">
+    <h2 id="facts-h">Worth knowing</h2>
+    <ul class="facts">
+      <li><strong>Why “Godzilla”?</strong>Australian motoring writers gave the R32 GT-R that nickname after it dominated local touring-car racing in the early 1990s.</li>
+      <li><strong>Importing to the US</strong>Cars must be 25 years old to be imported. The R32 qualified in 2014, the R33 in 2020, and R34 models began qualifying in 2024, each by its build date.</li>
+      <li><strong>First under eight minutes</strong>Nissan reported that the R33 GT-R V-Spec lapped the Nürburgring Nordschleife in about 7:59, which it called a first for a production car.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Unofficial fan page, not affiliated with Nissan. Power figures are approximate factory claims and vary by market and variant. Nissan and Skyline are trademarks of Nissan Motor Co., Ltd.</div>
+</footer>
+
+<script>
+var G=[
+{n:"Prince Skyline",y:"1957–1966",e:"1.5 L four, later 2.0 L inline-six",p:"60–125 PS",t:"The Skyline began at Prince Motor Company as a refined family sedan. In 1964 a stretched-nose 2000GT with an inline-six was built to race, and it briefly led a Porsche 904 at the Japanese Grand Prix. Nissan absorbed Prince in 1966."},
+{n:"Hakosuka (C10)",y:"1968–1972",e:"2.0 L inline-six (S20 in the GT-R)",p:"160 PS (GT-R)",t:"The first Nissan-badged Skyline. The 1969 GT-R put a race-bred DOHC six into a boxy sedan, and its straight-edged shape earned the nickname Hakosuka, “box Skyline”. It collected around 50 race wins."},
+{n:"Kenmeri (C110)",y:"1972–1977",e:"2.0 L inline-six (S20 in the GT-R)",p:"160 PS (GT-R)",t:"Named after the “Ken and Mary” ad campaign. The GT-R coupe is among the rarest Skylines: only 197 were built before emissions rules and the fuel crisis ended it in 1973."},
+{n:"R30 and R31",y:"1981–1989",e:"2.0 L four (FJ20), then inline-six (RB20)",p:"150–210 PS",t:"A turbo-era Skyline with no GT-R. The R30 RS, nicknamed Iron Mask, was fronted by actor Paul Newman in Japanese ads. The R31 introduced the RB engine family and a limited GTS-R for racing, with 800 built."},
+{n:"R32",y:"1989–1994",e:"2.6 L twin-turbo six (RB26DETT)",p:"280 PS claimed",t:"The GT-R returned with all-wheel drive, rear-wheel steering and a twin-turbo six. It swept Japanese Group A touring-car racing and earned the “Godzilla” nickname."},
+{n:"R33",y:"1993–1998",e:"2.6 L twin-turbo six (RB26DETT)",p:"280 PS claimed",t:"Larger and more stable than the R32, with a longer wheelbase and stiffer body. The GT-R arrived in 1995 and set the sub-eight-minute Nürburgring benchmark Nissan was proud of."},
+{n:"R34",y:"1998–2002",e:"2.6 L twin-turbo six (RB26DETT)",p:"280 PS claimed",t:"Tighter, sharper and the last of the classic GT-Rs. It added a six-speed gearbox and a dashboard multi-function display. Its Bayside Blue paint and Paul Walker’s car in 2 Fast 2 Furious made it a pop-culture icon."},
+{n:"V35 and V36",y:"2001–2014",e:"3.5–3.7 L V6 (VQ series)",p:"about 260–330 PS",t:"The Skyline moved to a front-engine, rear-drive V6 platform. It was sold overseas as the Infiniti G35 and G37, with sedan, coupe and convertible versions."},
+{n:"R35 GT-R",y:"2007–2025",e:"3.8 L twin-turbo V6 (VR38DETT)",p:"480 PS at launch, up to 600 PS (Nismo)",t:"The GT-R split from the Skyline and became its own model, with a dual-clutch gearbox and a hand-built engine. Production ended in 2025 after nearly two decades."},
+{n:"V37 and 400R",y:"2014–present",e:"3.0 L twin-turbo V6 (VR30) in the 400R",p:"405 PS (400R)",t:"The current Skyline is sold overseas as the Infiniti Q50. The 2019 Skyline 400R brought the twin-turbo V6 back to the nameplate for Japan."}
+];
+var chips=document.getElementById("chips"),panel=document.getElementById("panel");
+function show(i){
+  var g=G[i];
+  panel.innerHTML='<div class="art"></div><div><h3></h3><div class="years"></div></div><div><dl><dt>Engine</dt><dd></dd><dt>Power</dt><dd></dd></dl><p></p></div>';
+  panel.querySelector("h3").textContent=g.n;
+  panel.querySelector(".years").textContent=g.y;
+  var dd=panel.querySelectorAll("dd");dd[0].textContent=g.e;dd[1].textContent=g.p;
+  panel.querySelector("p").textContent=g.t;
+  chips.querySelectorAll(".chip").forEach(function(c,j){c.setAttribute("aria-pressed",j===i?"true":"false")});
+  car(panel.firstChild,C[i],g.n);
+  cur=i;count.textContent=(i+1)+' of '+G.length;prev.disabled=i===0;next.disabled=i===G.length-1;
+}
+G.forEach(function(g,i){
+  var b=document.createElement("button");
+  b.type='button';b.className='chip';b.appendChild(document.createTextNode(g.n));
+  var s=document.createElement('small');s.textContent=g.y;b.appendChild(s);
+  b.addEventListener('click',function(){go(i)});
+  chips.appendChild(b);
+});
+var cur=0,count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');
+/* Side-profile sketch parameters: c colour, t trunk y, b/u rear glass base/top x, r roof y, f roof front x, h hood y, k windshield base x, s rear wing */
+var C=[
+{c:'#D9CBA8',t:66,b:78,u:96,r:36,f:214,h:72,k:246},
+{c:'#E9EDF2',t:64,b:66,u:88,r:36,f:234,h:66,k:262},
+{c:'#E4572E',t:62,b:40,u:104,r:38,f:224,h:68,k:268},
+{c:'#AEB6C2',t:64,b:60,u:84,r:36,f:230,h:68,k:268},
+{c:'#6B7280',t:62,b:46,u:94,r:38,f:224,h:66,k:268},
+{c:'#5B2A86',t:60,b:44,u:98,r:37,f:226,h:66,k:272},
+{c:'#1F5BD6',t:60,b:46,u:100,r:38,f:224,h:66,k:270,s:1},
+{c:'#C8CDD6',t:62,b:52,u:104,r:38,f:212,h:66,k:262},
+{c:'#2B2F36',t:60,b:58,u:98,r:38,f:222,h:66,k:270,s:1},
+{c:'#8E1F2F',t:62,b:52,u:102,r:38,f:214,h:66,k:266}
+];
+function el(t,a,host){var e=document.createElementNS('http://www.w3.org/2000/svg',t);for(var n in a)e.setAttribute(n,a[n]);host.appendChild(e);return e}
+function car(host,p,name){
+  var s=el('svg',{viewBox:'0 0 400 120',role:'img','aria-label':'Side-view sketch of the '+name},host),ink='var(--ink)',card='var(--card)',m=(p.u+p.f)/2;
+  el('line',{x1:10,x2:390,y1:109,y2:109,stroke:'var(--line)','stroke-width':2,'stroke-dasharray':'6 8'},s);
+  el('path',{d:'M18,94 L18,'+p.t+' L'+p.b+','+p.t+' L'+p.u+','+p.r+' L'+p.f+','+p.r+' L'+p.k+','+p.h+' L352,'+p.h+' Q378,'+(p.h+3)+' 379,'+(p.h+22)+' L379,94 Z',fill:p.c,stroke:ink,'stroke-width':2.5,'stroke-linejoin':'round'},s);
+  el('polygon',{points:(p.b+10)+','+(p.t-2)+' '+(p.u+8)+','+(p.r+7)+' '+(p.f-5)+','+(p.r+7)+' '+(p.k-12)+','+(p.h-2),fill:card,'fill-opacity':.85,stroke:ink,'stroke-width':1.5,'stroke-linejoin':'round'},s);
+  el('line',{x1:m,x2:m,y1:p.r+7,y2:(p.t+p.h)/2-2,stroke:ink,'stroke-width':2},s);
+  if(p.s)el('path',{d:'M10,'+(p.t-14)+' H46 M24,'+(p.t-14)+' V'+(p.t-1),stroke:ink,'stroke-width':4,'stroke-linecap':'round',fill:'none'},s);
+  el('rect',{x:18,y:p.t+6,width:7,height:11,rx:2,fill:'var(--lamp)'},s);
+  el('ellipse',{cx:370,cy:p.h+9,rx:7,ry:5,fill:'#F4D35E',stroke:ink,'stroke-width':1.5},s);
+  [92,306].forEach(function(x){
+    el('circle',{cx:x,cy:90,r:24,fill:card},s);
+    el('circle',{cx:x,cy:90,r:19,fill:ink},s);
+    el('circle',{cx:x,cy:90,r:8,fill:card},s);
+  });
+}
+function go(i,focus){show(i);var c=chips.children[i];chips.scrollLeft=c.offsetLeft-(chips.clientWidth-c.offsetWidth)/2;if(focus)c.focus()}
+chips.addEventListener('keydown',function(e){
+  var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+  if(d&&cur+d>=0&&cur+d<G.length){e.preventDefault();go(cur+d,true)}
+});
+prev.addEventListener('click',function(){go(cur-1)});
+next.addEventListener('click',function(){go(cur+1)});
+show(4);
+</script>
+</body>
+</html>
